@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - 1° Primaria A</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        .header {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+        }
+        .formulario {
+            padding: 40px;
+        }
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 16px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #219653;
+        }
+        .info {
+            text-align: center;
+            margin-top: 20px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Registro de Estudiantes</h1>
+            <p>1° Primaria - A</p>
+        </div>
+
+        <div class="formulario">
+            <label>Nombre</label>
+            <input type="text" id="nombre" placeholder="Ej: Juan Carlos">
+
+            <label>Apellido</label>
+            <input type="text" id="apellido" placeholder="Ej: Pérez López">
+
+            <label>Carnet / ID</label>
+            <input type="text" id="carnet" placeholder="Ej: 2024-015">
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 20px;">
+                <div>
+                    <label>1° Trimestre</label>
+                    <input type="number" id="nota1" min="0" max="100" placeholder="0-100">
+                </div>
+                <div>
+                    <label>2° Trimestre</label>
+                    <input type="number" id="nota2" min="0" max="100" placeholder="0-100">
+                </div>
+                <div>
+                    <label>3° Trimestre</label>
+                    <input type="number" id="nota3" min="0" max="100" placeholder="0-100">
+                </div>
+            </div>
+
+            <button onclick="registrar()">📌 Registrar Estudiante</button>
+
+            <div class="info">
+                Curso: <strong>1° Primaria - A</strong> | Año Escolar 2024-2025
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function registrar() {
+            const nombre = document.getElementById('nombre').value.trim();
+            const apellido = document.getElementById('apellido').value.trim();
+            const carnet = document.getElementById('carnet').value.trim();
+            const n1 = parseFloat(document.getElementById('nota1').value) || 0;
+            const n2 = parseFloat(document.getElementById('nota2').value) || 0;
+            const n3 = parseFloat(document.getElementById('nota3').value) || 0;
+
+            if (!nombre || !apellido || !carnet) {
+                alert("⚠️ Por favor completa Nombre, Apellido y Carnet");
+                return;
+            }
+
+            const promedio = ((n1 + n2 + n3) / 3).toFixed(2);
+            const estado = promedio >= 60 ? "✅ Aprobado" : "❌ Reprobado";
+
+            alert(`✅ Estudiante registrado correctamente en 1° Primaria - A\n\n` +
+                  `Nombre: ${nombre} ${apellido}\n` +
+                  `Carnet: ${carnet}\n` +
+                  `Promedio: ${promedio}\n` +
+                  `Estado: ${estado}`);
+
+            // Limpiar formulario
+            document.getElementById('nombre').value = '';
+            document.getElementById('apellido').value = '';
+            document.getElementById('carnet').value = '';
+            document.getElementById('nota1').value = '';
+            document.getElementById('nota2').value = '';
+            document.getElementById('nota3').value = '';
+        }
+    </script>
+</body>
+</html>

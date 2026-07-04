@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Cursos y Paralelos</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .navbar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .menu {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        .menu li {
+            position: relative;
+        }
+        .menu a {
+            display: block;
+            padding: 22px 35px;
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        .menu a:hover {
+            background: #3498db;
+            color: white;
+        }
+
+        /* Submenú */
+        .submenu {
+            display: none;
+            position: absolute;
+            background: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-radius: 15px;
+            min-width: 420px;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 20px;
+            z-index: 100;
+        }
+        .menu li:hover .submenu {
+            display: block;
+        }
+
+        .submenu h3 {
+            color: #2c3e50;
+            margin-bottom: 18px;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+        .enlace-curso {
+            display: block;
+            padding: 14px 20px;
+            margin: 6px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            color: #2c3e50;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 16.5px;
+        }
+        .enlace-curso:hover {
+            background: #3498db;
+            color: white;
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú Superior -->
+    <nav class="navbar">
+        <ul class="menu">
+            <li><a href="#">🏠 Inicio</a></li>
+            
+            <li>
+                <a href="#">📚 Primaria ▾</a>
+                <div class="submenu">
+                    <h3>Primaria</h3>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('1° Primaria - A')">1° Primaria - A</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('1° Primaria - B')">1° Primaria - B</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('1° Primaria - C')">1° Primaria - C</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('2° Primaria - A')">2° Primaria - A</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('2° Primaria - B')">2° Primaria - B</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('3° Primaria - A')">3° Primaria - A</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('3° Primaria - B')">3° Primaria - B</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('4° Primaria - A')">4° Primaria - A</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('5° Primaria - A')">5° Primaria - A</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('6° Primaria - A')">6° Primaria - A</a>
+                </div>
+            </li>
+
+            <li>
+                <a href="#">📖 Secundaria ▾</a>
+                <div class="submenu">
+                    <h3>Secundaria</h3>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('1° Secundaria - A')">1° Secundaria - A</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('1° Secundaria - B')">1° Secundaria - B</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('2° Secundaria - A')">2° Secundaria - A</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('2° Secundaria - B')">2° Secundaria - B</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('3° Secundaria - A')">3° Secundaria - A</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('4° Secundaria - A')">4° Secundaria - A</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('5° Secundaria - A')">5° Secundaria - A</a>
+                </div>
+            </li>
+
+            <li>
+                <a href="#">🔧 Técnico ▾</a>
+                <div class="submenu">
+                    <h3>Nivel Técnico</h3>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('Técnico en Informática - A')">sistemas  - A</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('Técnico en Informática - B')">salud y primeros auxilios B</a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('Técnico en Contabilidad - A')"></a>
+                    <a href="index2.html" class="enlace-curso" onclick="irACurso('Técnico en Electrónica - A')"></a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div style="max-width: 900px; margin: 100px auto; text-align: center; color: white;">
+        <h1>Lista de Cursos y Paralelos</h1>
+        <p style="font-size: 1.5rem; margin-top: 20px;">
+            Pasa el mouse sobre los niveles del menú superior<br>
+            y haz clic en el curso que deseas
+        </p>
+    </div>
+
+    
+</body>
+</html>
